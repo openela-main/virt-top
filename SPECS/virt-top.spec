@@ -2,8 +2,8 @@
 ExcludeArch: %{ix86}
 
 Name:           virt-top
-Version:        1.1.1
-Release:        21%{?dist}
+Version:        1.1.2
+Release:        1%{?dist}
 Summary:        Utility like top(1) for displaying virtualization stats
 License:        GPL-2.0-or-later
 
@@ -12,9 +12,9 @@ License:        GPL-2.0-or-later
 ExcludeArch:    %{power64}
 %endif
 
-URL:            http://people.redhat.com/~rjones/virt-top/
-Source0:        http://people.redhat.com/~rjones/virt-top/files/%{name}-%{version}.tar.gz
-Source1:        http://people.redhat.com/~rjones/virt-top/files/%{name}-%{version}.tar.gz.sig
+URL:            https://people.redhat.com/~rjones/virt-top/
+Source0:        https://people.redhat.com/~rjones/virt-top/files/%{name}-%{version}.tar.gz
+Source1:        https://people.redhat.com/~rjones/virt-top/files/%{name}-%{version}.tar.gz.sig
 
 # Post-process output of CSV file (RHBZ#665817, RHBZ#912020).
 Source2:        processcsv.py
@@ -27,17 +27,8 @@ Source4:        libguestfs.keyring
 # included in RHEL builds.
 Patch1:         virt-top-1.0.9-processcsv-documentation.patch
 
-# Fix "Input/output error" in journal (RHBZ#2148798)
-Patch2:         0001-virt-top-fix-to-explicitly-disconnect-from-libvirtd.patch
-
-# Fix problem parsing init-file.
-Patch3:         0002-virt-top-fix-to-parse-init-file-correctly.patch
-
-# Fix libxml2 2.12.1 build problems.
-Patch4:         0003-src-Include-libxml-parser.h.patch
-
 # Fix linking problems on bytecode-only architectures
-Patch5:         virt-top-1.1.1-ocaml-bytecode.patch
+Patch2:         virt-top-1.1.1-ocaml-bytecode.patch
 
 BuildRequires:  gcc
 BuildRequires:  make
@@ -78,11 +69,8 @@ different virtualization systems.
 %if 0%{?rhel} >= 6
 %patch -P1 -p1
 %endif
-%patch -P2 -p1
-%patch -P3 -p1
-%patch -P4 -p1
 %ifnarch %{ocaml_native_compiler}
-%patch -P5 -p1
+%patch -P2 -p1
 %endif
 
 # "ocamlfind byte" has been removed as an alias
@@ -136,6 +124,11 @@ install -m 0644 processcsv.py.1 $RPM_BUILD_ROOT%{_mandir}/man1/
 
 
 %changelog
+* Thu Oct 09 2025 Richard W.M. Jones <rjones@redhat.com> - 1.1.2-1
+- Rebase to 1.1.2
+- Remove patches which are upstream.
+  resolves: RHEL-81737
+
 * Tue Jun 25 2024 Troy Dawson <tdawson@redhat.com> - 1.1.1-21
 - Bump release for June 2024 mass rebuild
 
